@@ -4,16 +4,18 @@ R code for the range (window) estimators of NB2 regression.
 
 The estimators keep the NB2 model, log E[y | x] = x'β with Var(y | x) = μ + αμ², but replace the log-probability of each observed count with the log-probability of a window around it:
 
-$$\hat\theta = \arg\max_\theta \sum_i \log P_\theta(y_i - w_i \le Y \le y_i + w_i), \qquad w_i = \max\left(R, \lfloor p\, y_i / 100 \rfloor\right),$$
+$$\hat\theta = \arg\max_\theta \sum_i \log P_\theta(y_i - w_i \le Y \le y_i + w_i), \qquad w_i = \max\left(R, \lfloor p y_i / 100 \rfloor\right),$$
 
 with the lower bound truncated at 0.
 
-| Estimator | Window | Setting |
-|---|---|---|
-| NB2 | R = 0, p = 0 | maximum likelihood |
-| fR (fixed range) | ±R | exact likelihood of an NB count observed with additive uniform counting error on {−R, …, R} |
-| pB (percentage based) | ±p% of y | proportional counting error |
-| uRp (union) | the wider of the two | a fixed error at low counts, a proportional one at high counts |
+
+| Estimator             | Window               | Setting                                                                                     |
+| --------------------- | -------------------- | ------------------------------------------------------------------------------------------- |
+| NB2                   | R = 0, p = 0         | maximum likelihood                                                                          |
+| fR (fixed range)      | ±R                   | exact likelihood of an NB count observed with additive uniform counting error on {−R, …, R} |
+| pB (percentage based) | ±p% of y             | proportional counting error                                                                 |
+| uRp (union)           | the wider of the two | a fixed error at low counts, a proportional one at high counts                              |
+
 
 Each window probability is a difference of two NB distribution functions, evaluated on the log scale, so a fit costs about the same as NB2 whatever the window width. The gradient in β is analytic, and standard errors come from the sandwich formula (the window objective is not a likelihood, so inverse-Hessian standard errors are not valid in general).
 
@@ -52,16 +54,14 @@ The pedestrian count data used in the paper were provided by the North Carolina 
 
 ## Repository layout
 
-| Path | Contents |
-|---|---|
-| `R/estimators.R` | Window objective and its gradient, `fit_window()`, NB2 predictive distribution |
-| `R/inference.R` | Sandwich covariance and coefficient tables |
-| `R/fit_range.R` | Formula interface: `fit_range()`, `predict_range()` |
-| `examples/fit_example.R` | A short worked example |
 
-## Citation
+| Path                     | Contents                                                                       |
+| ------------------------ | ------------------------------------------------------------------------------ |
+| `R/estimators.R`         | Window objective and its gradient, `fit_window()`, NB2 predictive distribution |
+| `R/inference.R`          | Sandwich covariance and coefficient tables                                     |
+| `R/fit_range.R`          | Formula interface: `fit_range()`, `predict_range()`                            |
+| `examples/fit_example.R` | A short worked example                                                         |
 
-Pandey, A., Gayah, V., and Guler, I. Range-based estimators for Negative Binomial regression with highly variable count outcomes: Application to pedestrian exposure. Manuscript under review.
 
 ## License
 
